@@ -114,7 +114,7 @@ window.TT={"built":"2026-12-21","v":1797876606,"view":[-838.0,-823.0,867.0,916.0
 
   // ---- the basic view
   root.innerHTML = '';
-  var top = h('div', 'tw-top', '<div class="tw-title" role="heading" aria-level="3">How far is the walk?</div><p>Pick two spots at camp. Times are for a Scout troop walking together, on trails and dirt roads.</p>', root);
+  var top = h('div', 'tw-top', '<div class="tw-title" role="heading" aria-level="3">How far is the walk?</div><p>Pick two spots at camp. Times are for a Scout troop walking together, on trails and camp roads.</p>', root);
   var pick = h('div', 'tw-pick', null, top);
   // From and To (Kevin, Dec 21, 2026: the dropdowns were "VERY long and hard to quickly navigate"). Tapping one opens a panel:
   // type to find, campsites as number buttons, everything else in alphabetical order.
@@ -212,7 +212,7 @@ window.TT={"built":"2026-12-21","v":1797876606,"view":[-838.0,-823.0,867.0,916.0
   };
   var chips = h('div', 'tw-chips', null, listBox), rows = h('div', 'tw-rows', null, listBox), listFrom = from;
   // a guide that already says the times are estimates sets data-note="routes" on the box
-  h('div', 'tw-foot', (root.getAttribute('data-note') === 'routes' ? '' : 'Walking times are estimates; every Scout walks at their own pace. ') + 'Routes stay on camp trails and dirt roads, cross Highway 38 only at the footbridge, and never follow a paved road.', body);
+  h('div', 'tw-foot', (root.getAttribute('data-note') === 'routes' ? '' : 'Walking times are estimates; every Scout walks at their own pace. ') + 'Routes stay on trails and camp roads, cross Highway 38 only at the footbridge, and never follow the highway or Main Camp Road.', body);
 
   function drawResult() {
     var c = get(from, to);
