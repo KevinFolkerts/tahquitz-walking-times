@@ -100,6 +100,7 @@ window.TT={"built":"2026-12-21","v":1797876606,"view":[-838.0,-823.0,867.0,916.0
   function mins(s) { var m = Math.round(s / 60); return m < 1 ? 1 : m; }
   function feet(m) { var f = m * FT; return f >= 1000 ? (Math.round(f / 10) * 10).toLocaleString() : String(Math.round(f / 5) * 5); }
   function miles(m) { return (m / 1609.344).toFixed(m < 1609 ? 2 : 1); }
+  function arrow(t) { return t.replace(/(\S+)$/, '<span style="white-space:nowrap">$1<i>&#9662;</i></span>'); }   // the arrow stays with the last word
   function short(n) { return n.replace(/ \(.*/, ''); }
 
   var P = TT.points, GROUPS = ['Campsites', 'Program areas', 'Buildings'];
@@ -206,7 +207,7 @@ window.TT={"built":"2026-12-21","v":1797876606,"view":[-838.0,-823.0,867.0,916.0
   var fold = h('div', 'tw-fold', null, body), listBox = h('div', 'tw-list', null, fold);
   var lh = h('div', 'tw-lh', null, listBox), listH = h('div', 'tw-h', null, lh), chg = h('button', 'tw-change', 'Change the start', lh); chg.type = 'button';
   chg.onclick = function (e) { e.stopPropagation(); openPanel('From'); pick.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
-  function nameList() { listBtn.innerHTML = (fold.classList.contains('on') ? 'Hide the walks from ' : 'See every walk from ') + short(P[from].name) + '<i>&#9662;</i>'; }
+  function nameList() { listBtn.innerHTML = arrow((fold.classList.contains('on') ? 'Hide the walks from ' : 'See every walk from ') + short(P[from].name)); }
   listBtn.onclick = function () {
     var on = fold.classList.toggle('on'); listBtn.classList.toggle('on', on); listBtn.setAttribute('aria-expanded', on ? 'true' : 'false'); nameList();
   };
@@ -443,7 +444,7 @@ window.TT={"built":"2026-12-21","v":1797876606,"view":[-838.0,-823.0,867.0,916.0
   function setOpen(on) {
     if (on && !A) A = buildAdv();
     adv.classList.toggle('on', on); openBtn.classList.toggle('on', on); openBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
-    openBtn.innerHTML = (on ? 'Hide the map and the climb' : 'Show the map and the climb') + '<i>&#9662;</i>';
+    openBtn.innerHTML = arrow(on ? 'Hide the map and the climb' : 'Show the map and the climb');
     if (on) A.show();
   }
   openBtn.onclick = function () { setOpen(!adv.classList.contains('on')); };
