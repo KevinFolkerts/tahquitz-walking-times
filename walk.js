@@ -212,8 +212,9 @@ window.TT={"built":"2026-12-21","v":1797901569,"view":[-838.0,-823.0,867.0,916.0
     var on = fold.classList.toggle('on'); listBtn.classList.toggle('on', on); listBtn.setAttribute('aria-expanded', on ? 'true' : 'false'); nameList();
   };
   var chips = h('div', 'tw-chips', null, listBox), rows = h('div', 'tw-rows', null, listBox), listFrom = from;
-  // a guide that already says the times are estimates sets data-note="routes" on the box
-  h('div', 'tw-foot', (root.getAttribute('data-note') === 'routes' ? '' : 'Walking times are estimates; every Scout walks at their own pace. ') + 'Routes stay on trails and camp roads and cross Highway 38 only at the footbridge. They follow Main Camp Road only between the Trading Post and Parking, and go around the Staff Area.', body);
+  // No note about which roads routes use (Kevin, Dec 21, 2026: "dont need the note in the footer"). A guide that already says
+  // the times are estimates sets data-note="routes" on the box and gets no footer.
+  if (root.getAttribute('data-note') !== 'routes') h('div', 'tw-foot', 'Walking times are estimates; every Scout walks at their own pace.', body);
 
   function drawResult() {
     var c = get(from, to);
